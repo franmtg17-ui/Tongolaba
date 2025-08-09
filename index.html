@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trampa - Tongolaba</title>
+  <style>
+    :root{ --bg:#f4f6fb; --accent:#e03131; --card:#fff; }
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system,"Segoe UI",Roboto,Arial;background:linear-gradient(180deg,#f8fbff,var(--bg));display:flex;align-items:center;justify-content:center;}
+    .card{background:var(--card);padding:28px;border-radius:12px;box-shadow:0 10px 30px rgba(20,20,30,0.08);text-align:center;max-width:520px;width:90%}
+    a.trampa{display:inline-block;padding:12px 18px;border-radius:10px;background:linear-gradient(180deg,#ff6b6b,#e03131);color:#fff;text-decoration:none;font-weight:600;cursor:pointer}
+    .hint{color:#6b6f76;margin-top:10px}
+    /* Overlay mensaje */
+    .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);opacity:0;pointer-events:none;transition:opacity .25s ease}
+    .overlay.show{opacity:1;pointer-events:auto}
+    .message{background:#fff;padding:28px;border-radius:14px;min-width:260px;max-width:90%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,0.25)}
+    .message h1{margin:0 0 8px;font-size:26px;color:#111}
+    .message p{margin:0;color:#444}
+    .close-btn{margin-top:14px;display:inline-block;padding:8px 12px;border-radius:10px;background:#222;color:#fff;text-decoration:none;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h2>Enlace especial</h2>
+    <p>Haz clic en el enlace de abajo (te avisará antes de abrirlo).</p>
+
+    <!-- Enlace que 'pica' -->
+    <a id="trap" class="trampa" href="https://en.onepiece-cardgame.com/bannedlist" rel="noopener" target="_blank">
+      Ir a la lista
+    </a>
+
+    <div class="hint">(Al hacer clic verás el mensaje)</div>
+  </div>
+
+  <!-- Overlay de mensaje -->
+  <div id="overlay" class="overlay" aria-hidden="true">
+    <div class="message" role="dialog" aria-live="polite" aria-modal="true">
+      <h1>¡HAS PICADO TONGOLABA!</h1>
+      <p>Se abrirá el enlace en una nueva pestaña...</p>
+      <button id="close" class="close-btn">Cerrar ahora</button>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const trap = document.getElementById('trap');
+      const overlay = document.getElementById('overlay');
+      const close = document.getElementById('close');
+      const targetUrl = trap.getAttribute('href');
+
+      trap.addEventListener('click', function(e){
+        e.preventDefault();
+        overlay.classList.add('show');
+        overlay.setAttribute('aria-hidden','false');
+        setTimeout(() => {
+          window.open(targetUrl, '_blank', 'noopener');
+        }, 900);
+      });
+
+      close.addEventListener('click', () => {
+        overlay.classList.remove('show');
+        overlay.setAttribute('aria-hidden','true');
+      });
+
+      window.addEventListener('keydown', (ev) => {
+        if(ev.key === 'Escape' && overlay.classList.contains('show')){
+          overlay.classList.remove('show');
+          overlay.setAttribute('aria-hidden','true');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
